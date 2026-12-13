@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171a20">
 <title>Assembly Line Data Platform</title>
 <meta name="description" content="Data reliability for a simulated general-assembly line: PostgreSQL ingestion, dbt models and tests, monitoring, fault drills and SQL optimization.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,12 +35,13 @@
   <section class="card" id="line">
     <div class="head"><div><h2>Throughput per hour</h2><p>Vehicles leaving the last station against the 60-per-hour target. Dips are breaks and stoppages.</p></div></div>
     <div id="chart" class="chart"></div>
+    <div class="legend"><span><i style="background:var(--data)"></i>50+ vehicles</span><span><i style="background:var(--data-2)"></i>below 50: break or stoppage</span><span><i style="border-top:2px dashed var(--target);height:0;width:14px;border-radius:0"></i>target 60</span></div>
   </section>
 
   <section class="card" id="stations">
     <div class="head"><div><h2>Stations</h2><p>Dwell time includes time blocked by the next station. Highest p95 first: the likely bottleneck.</p></div>
       <label class="sel">Day <select id="day"></select></label></div>
-    <div class="tw"><table id="tbl-stations"></table></div>
+    <div class="tw tall"><table id="tbl-stations"></table></div>
   </section>
 
   <section class="card" id="reliability">

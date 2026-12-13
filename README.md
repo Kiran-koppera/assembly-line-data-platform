@@ -14,7 +14,7 @@ postmortems, and measured SQL optimization.**
 
 ### [▶ Live dashboard](https://kiran-koppera.github.io/assembly-line-data-platform/) · [dbt docs](https://kiran-koppera.github.io/assembly-line-data-platform/dbt-docs/) · [Fault drills](docs/fault-drills.md) · [Benchmarks](docs/benchmarks.md) · [Runbooks](docs/runbooks.md)
 
-<img src="docs/images/dashboard.png" alt="Dashboard: KPI strip, hourly throughput against takt, station table" width="900">
+<img src="docs/images/dashboard.png" alt="Dashboard: KPI strip and hourly throughput against takt, hours below target in red" width="900">
 
 </div>
 
