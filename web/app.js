@@ -19,19 +19,22 @@
   const fullDaySet = new Set(fullDays.map((d) => d.day));
   const stopDay = stations.filter((s) => fullDaySet.has(s.day)).reduce((a, s) => a + s.stoppage_min, 0) / (fullDaySet.size || 1);
   const drillsPassed = drills ? drills.filter((d) => d.passed).length : 0;
+  const faults = drills ? drills.filter((d) => d.scenario !== "baseline") : [];
+  const faultsCaught = faults.filter((d) => d.passed).length;
+  const baseline = drills ? drills.find((d) => d.scenario === "baseline") : null;
   const best = bench ? bench.queries.reduce((a, q) => Math.max(a, q.speedup), 0) : null;
   const k = [
     ["Vehicles completed", fmt(done), `${Math.round((new Date(m.last_event) - new Date(m.first_event)) / 864e5)} simulated days`],
     ["Vehicles per hour", fmt(avgHour, 1), "target 60 (60 s takt)"],
     ["First-pass yield", (meanFpy * 100).toFixed(1) + "%", "end-of-line, full days"],
     ["Stoppage minutes", fmt(stopDay, 0), "per full day, all stations"],
-    ["Fault drills", drills ? `${drillsPassed}/${drills.length}` : "–", "detected, 0 false alarms"],
+    ["Faults caught", drills ? `${faultsCaught}/${faults.length}` : "–", baseline && baseline.passed ? "clean baseline: 0 false alarms" : "baseline check failed"],
     ["Best query speed-up", best ? `${fmt(best, 0)}×` : "–", "after indexing"],
   ];
   $("#kpis").innerHTML = k.map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
 
   // Throughput chart (SVG, one bar per hour, dashed target line)
-  const W = Math.max(640, thr.length * 12), H = 220, L = 34, B = 24, T = 10;
+  const W = Math.max(640, thr.length * 12, $("#chart").clientWidth), H = 220, L = 34, B = 24, T = 10;
   const max = Math.max(70, ...thr.map((r) => r.vehicles));
   const y = (v) => T + (H - T - B) * (1 - v / max);
   const bw = (W - L - 8) / thr.length;
